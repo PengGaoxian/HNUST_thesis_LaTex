@@ -28,7 +28,8 @@
 % 传递no-math选项给fontspec包，禁用数学字体
 \PassOptionsToPackage{no-math}{fontspec}
 % 加载ctexbook类，设置UTF8编码、A4纸张、任意页开始新章节、小四号字体
-\LoadClass[UTF8, a4paper, openany, zihao=-4]{ctexbook}[2015/05/14]
+% \LoadClass[UTF8, a4paper, openany, zihao=-4]{ctexbook}[2015/05/14]
+\LoadClass[UTF8, a4paper, openright, zihao=-4]{ctexbook}[2015/05/14]
 % 加载etoolbox包，用于修改类的内部命令
 \RequirePackage{etoolbox}
 % 如果当前的ctexbook类版本早于2015/05/14，则报错，提示用户更新ctex包
@@ -642,7 +643,7 @@
     \hnu@chapter{\hnu@abstractname}%  % 调用自定义的hnu@chapter命令，插入“摘要”标题
     \addtocontents{toc}{\protect\contentsline{chapter}{\hnu@abstractname}{\thepage}{}}% 只添加到目录
     \setcounter{page}{1}  % 设置当前页码为1
-    \thispagestyle{empty}   % 清除当前页面的页眉和页脚
+    % \thispagestyle{empty}   % 清除当前页面的页眉和页脚
 }{}
 
 % 定义英文摘要环境
@@ -653,7 +654,7 @@
         \hnu@chapter[Abstract]{\hnu@enabstractname}% % 插入“Abstract”标题
     \endgroup % 结束组
     \addtocontents{toc}{\protect\contentsline{chapter}{\hnu@enabstractname}{\thepage}{}}% 只添加到目录
-    \thispagestyle{empty}
+    % \thispagestyle{empty}
 }{}
 
 % 定义总结与展望环境
@@ -679,7 +680,7 @@
 
 % 目录
 \renewcommand\tableofcontents{%
-    \clearpage% % 插入分页符，确保目录从新页开始
+    \cleardoublepage% % 插入分页符，确保目录从新页开始
     \pagenumbering{Roman} % 使用罗马数字作为目录的页码
     \setcounter{tocdepth}{2}  % 设置目录深度为2，即包括章、节、小节
     % \addcontentsline{toc}{chapter}{\hnu@tocname}
